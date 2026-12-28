@@ -1,0 +1,6 @@
+{
+  "name": "ديناتي (Dinati)",
+  "description": "الموقع الرسمي لتطبيق ديناتي (Dinati) — دفتر الديون الذكي لأصحاب المتاجر والأعمال. حفظ محلي آمن 100%، متعدد العملات، وتصدير كشوفات الحساب.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

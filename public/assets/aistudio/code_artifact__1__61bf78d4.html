@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ديناتي (Dinati) v1.2 — دفتر الديون الذكي لأصحاب المتاجر والأعمال</title>
+  <meta name="description" content="الموقع الرسمي لتطبيق ديناتي (Dinati) — دفتر الديون الذكي لأصحاب المتاجر والأعمال. حفظ محلي آمن 100%، متعدد العملات، وتصدير كشوفات الحساب." />
+  <meta name="theme-color" content="#070a10" />
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { cairo: ['Cairo', 'sans-serif'] },
+          colors: {
+            obsidian: '#070a10',
+            surface: '#0b0f17',
+            card: '#111622',
+            gold: {
+              300: '#fcd34d',
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+            }
+          },
+          animation: {
+            'float-slow': 'float 7s ease-in-out infinite',
+            'pulse-glow': 'pulseGlow 5s ease-in-out infinite',
+            'shimmer': 'shimmer 2.8s linear infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-14px)' },
+            },
+            pulseGlow: {
+              '0%, 100%': { opacity: '0.35', transform: 'scale(1)' },
+              '50%': { opacity: '0.6', transform: 'scale(1.06)' },
+            },
+            shimmer: {
+              '0%': { backgroundPosition: '200% center' },
+              '100%': { backgroundPosition: '-200% center' },
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #070a10;
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Animated Grid Background */
+    .bg-grid {
+      background-size: 56px 56px;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    }
+
+    /* Gold Metallic Text */
+    .text-gold-gradient {
+      background: linear-gradient(120deg, #fff7ed 0%, #fde68a 28%, #f59e0b 55%, #fbbf24 80%, #fffbeb 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 6s linear infinite;
+    }
+
+    /* Glassmorphism Cards */
+    .glass-card {
+      background: linear-gradient(145deg, rgba(17, 22, 34, 0.78) 0%, rgba(11, 15, 23, 0.92) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .glass-card:hover {
+      border-color: rgba(245, 158, 11, 0.42);
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px -15px rgba(245, 158, 11, 0.18), 0 0 0 1px rgba(245, 158, 11, 0.12);
+    }
+
+    /* Spotlight Hover Effect */
+    .spotlight-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .spotlight-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(450px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(245, 158, 11, 0.12), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+    .spotlight-card:hover::before {
+      opacity: 1;
+    }
+
+    /* Gold Luxury Button */
+    .btn-gold {
+      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 50%, #d97706 100%);
+      color: #070a10;
+      box-shadow: 0 10px 30px -8px rgba(245, 158, 11, 0.55);
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 38px -8px rgba(245, 158, 11, 0.72);
+      filter: brightness(1.06);
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+
+    /* 3D Hero Mockup Tilt */
+    .hero-mockup-wrap {
+      perspective: 1400px;
+    }
+    .hero-mockup {
+      transform: rotateY(-8deg) rotateX(6deg);
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.6s ease;
+      box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.85), 0 0 60px -15px rgba(245, 158, 11, 0.18);
+    }
+    .hero-mockup-wrap:hover .hero-mockup {
+      transform: rotateY(-2deg) rotateX(2deg) translateY(-6px);
+      box-shadow: 0 45px 90px -20px rgba(0, 0, 0, 0.9), 0 0 80px -15px rgba(245, 158, 11, 0.28);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #070a10; }
+    ::-webkit-scrollbar-thumb { background: #1f2937; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: #d97706; }
+  </style>
+</head>
+<body class="bg-obsidian bg-grid text-slate-100 antialiased selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- Reading Progress Bar -->
+  <div id="progressBar" class="fixed top-0 right-0 z-50 h-[3px] w-0 bg-gradient-to-l from-amber-300 via-amber-500 to-amber-600 shadow-[0_0_12px_rgba(245,158,11,0.8)] transition-all duration-100"></div>
+
+  <!-- Optional Announcement Banner (Controlled via Admin Panel) -->
+  <div id="announcementBanner" class="relative z-40 hidden border-b border-amber-500/30 bg-gradient-to-l from-amber-500/15 via-amber-500/20 to-amber-500/15 px-4 py-2 text-center text-xs font-bold text-amber-200 backdrop-blur-md">
+    <span id="announcementText"></span>
+  </div>
+
+  <!-- Ambient Background Glows -->
+  <div class="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+    <div class="animate-pulse-glow absolute -top-40 right-1/4 h-[520px] w-[520px] rounded-full bg-amber-500/12 blur-[130px]"></div>
+    <div class="animate-pulse-glow absolute top-1/3 -left-32 h-[460px] w-[460px] rounded-full bg-amber-600/8 blur-[140px]" style="animation-delay: 2s;"></div>
+    <div class="absolute bottom-0 right-0 h-[400px] w-[600px] rounded-full bg-emerald-500/5 blur-[130px]"></div>
+  </div>
+
+  <!-- Toast / Notification -->
+  <div id="toast" class="fixed bottom-6 left-6 z-50 hidden max-w-sm items-center gap-3 rounded-2xl border border-amber-500/40 bg-slate-900/95 px-5 py-3.5 text-sm font-bold text-amber-200 shadow-2xl backdrop-blur-xl">
+    <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-amber-500/20 text-amber-400">✓</span>
+    <span id="toastText"></span>
+  </div>
+
+  <!-- 1) Sticky Glass Navbar -->
+  <header class="sticky top-0 z-40 border-b border-white/5 bg-obsidian/75 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+      <!-- Logo (Tap 10 times to open Secret Admin Panel) -->
+      <div id="dinatiLogoTrigger" onclick="handleLogoSecretTap()" class="group flex cursor-pointer select-none items-center gap-3" title="ديناتي">
+        <div class="relative flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-300 via-amber-500 to-amber-600 text-obsidian shadow-[0_0_25px_rgba(245,158,11,0.45)] transition-transform duration-300 group-hover:scale-105 group-active:scale-95">
+          <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <div class="flex items-center gap-2">
+            <span class="text-xl font-black tracking-tight text-white">ديناتي</span>
+            <span class="dinati-version-badge rounded-full border border-amber-500/40 bg-amber-500/15 px-2 py-0.5 text-[10px] font-extrabold text-amber-300">v1.2</span>
+          </div>
+          <span class="text-[11px] font-semibold text-slate-400">دفتر الديون الذكي</span>
+        </div>
+      </div>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden items-center gap-7 text-sm font-bold text-slate-300 md:flex">
+        <a href="#features" class="transition-colors hover:text-amber-300">المزايا</a>
+        <a href="#showcase" class="transition-colors hover:text-amber-300">معاينة التطبيق</a>
+        <a href="#download" class="transition-colors hover:text-amber-300">التحميل</a>
+        <a href="#pricing" class="transition-colors hover:text-amber-300">الباقات</a>
+        <a href="#faq" class="transition-colors hover:text-amber-300">الأسئلة الشائعة</a>
+      </nav>
+
+      <!-- CTA -->
+      <div class="flex items-center gap-3">
+        <a href="#download" class="btn-gold flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-black sm:px-5 sm:text-sm">
+          <span>حمّل الآن</span>
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="relative z-10">
+
+    <!-- 2) Hero Section -->
+    <section class="mx-auto max-w-7xl px-4 pb-20 pt-14 sm:px-6 lg:px-8 lg:pb-28 lg:pt-20">
+      <div class="grid items-center gap-14 lg:grid-cols-12">
+        <!-- Text Column -->
+        <div class="reveal lg:col-span-6">
+          <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-4 py-1.5 text-xs font-bold text-amber-300 backdrop-blur">
+            <span class="h-2 w-2 animate-pulse rounded-full bg-amber-400"></span>
+            الإصدار الرسمي <span class="dinati-version-text">v1.2</span> — متاح الآن لنظامي Windows و Android
+          </div>
+
+          <h1 class="text-4xl font-black leading-[1.2] tracking-tight sm:text-5xl lg:text-6xl">
+            <span class="text-gold-gradient">ديناتي</span>
+            <span class="block text-white">دفتر الديون الذكي</span>
+            <span class="mt-1 block text-2xl font-extrabold text-slate-300 sm:text-3xl">لأصحاب المتاجر والأعمال</span>
+          </h1>
+
+          <p class="mt-6 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
+            أدِر ديون عملائك ودفعاتهم بدقة متناهية وسرعة فائقة. يعمل التطبيق <span class="font-bold text-amber-300">محلياً على جهازك بالكامل 100%</span> بدون اعتماد على الإنترنت أو السحابة، مع دعم متعدد العملات (<span class="font-mono text-amber-200">SYP, USD, TRY</span>) وتصدير كشوفات الحساب بضغطة زر.
+          </p>
+
+          <!-- Download Buttons -->
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <button onclick="triggerDownload('windows')" class="btn-gold group flex items-center justify-center gap-3 rounded-2xl px-6 py-3.5 text-right">
+              <svg class="h-6 w-6 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/>
+              </svg>
+              <div>
+                <div class="text-sm font-black leading-none">تحميل للويندوز</div>
+                <div class="mt-1 font-mono text-[10px] font-bold opacity-80">Dinati-Setup-<span class="dinati-version-text">v1.2</span>.exe</div>
+              </div>
+            </button>
+
+            <button onclick="triggerDownload('android')" class="group flex items-center justify-center gap-3 rounded-2xl border border-emerald-500/40 bg-emerald-500/10 px-6 py-3.5 text-right text-emerald-300 backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald-400 hover:bg-emerald-500/20 hover:shadow-[0_12px_30px_-10px_rgba(16,185,129,0.45)]">
+              <svg class="h-6 w-6 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M17.523 15.341a.999.999 0 01-.999-.999.999.999 0 111.998 0 .999.999 0 01-.999.999m-11.046 0a.999.999 0 01-.999-.999.999.999 0 111.998 0 .999.999 0 01-.999.999m11.405-6.02l1.997-3.46a.416.416 0 00-.152-.567.416.416 0 00-.568.152L17.122 8.95a11.27 11.27 0 00-10.244 0L4.841 5.446a.416.416 0 00-.568-.152.416.416 0 00-.152.567l1.997 3.46C2.688 11.186.343 14.658 0 18.761h24c-.343-4.103-2.688-7.575-6.118-9.44"/>
+              </svg>
+              <div>
+                <div class="text-sm font-black leading-none text-white">تحميل للأندرويد</div>
+                <div class="mt-1 font-mono text-[10px] font-bold text-emerald-300">Dinati-<span class="dinati-version-text">v1.2</span>.apk</div>
+              </div>
+            </button>
+
+            <button onclick="triggerDownload('android')" class="group flex items-center justify-center gap-3 rounded-2xl border border-emerald-500/40 bg-emerald-500/10 px-6 py-3.5 text-right text-emerald-300 backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald-400 hover:bg-emerald-500/20 hover:shadow-[0_12px_30px_-10px_rgba(16,185,129,0.45)]">
+              <svg class="h-6 w-6 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M17.523 15.341a.999.999 0 01-.999-.999.999.999 0 111.998 0 .999.999 0 01-.999.999m-11.046 0a.999.999 0 01-.999-.999.999.999 0 111.998 0 .999.999 0 01-.999.999m11.405-6.02l1.997-3.46a.416.416 0 00-.152-.567.416.416 0 00-.568.152L17.122 8.95a11.27 11.27 0 00-10.244 0L4.841 5.446a.416.416 0 00-.568-.152.416.416 0 00-.152.567l1.997 3.46C2.688 11.186.343 14.658 0 18.761h24c-.343-4.103-2.688-7.575-6.118-9.44"/>
+              </svg>
+              <div>
+                <div class="text-sm font-black leading-none text-white">تحميل للأندرويد</div>
+                <div class="mt-1 font-mono text-[10px] font-bold text-emerald-300">Dinati-v1.2.apk</div>
+              </div>
+            </button>
+          </div>
+
+          <!-- iOS Secondary Pill -->
+          <div class="mt-4 flex flex-wrap items-center gap-4 text-xs text-slate-400">
+            <button onclick="triggerDownload('ios')" class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 font-semibold text-slate-200 transition hover:border-amber-500/40 hover:text-amber-300">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.68-.83 1.14-1.98 1.01-3.13-.98.04-2.17.65-2.87 1.48-.63.73-1.18 1.91-1.03 3.03 1.09.09 2.21-.55 2.89-1.38"/>
+              </svg>
+              <span>متوفر أيضاً لـ iOS (Safari PWA)</span>
+            </button>
+            <span class="flex items-center gap-1.5">
+              <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+              بياناتك مشفّرة ومحفوظة محلياً
+            </span>
+          </div>
+        </div>
+
+        <!-- 3D App Mockup Column -->
+        <div class="hero-mockup-wrap reveal reveal-delay-2 lg:col-span-6">
+          <div class="hero-mockup relative rounded-3xl border border-amber-500/25 bg-[#0b0f17] p-4 sm:p-5">
+            <!-- Top Glow Edge -->
+            <div class="pointer-events-none absolute -inset-px rounded-3xl bg-gradient-to-br from-amber-400/20 via-transparent to-emerald-500/10"></div>
+
+            <!-- Window Bar -->
+            <div class="mb-4 flex items-center justify-between border-b border-slate-800/80 pb-3">
+              <div class="flex items-center gap-2">
+                <span class="h-2.5 w-2.5 rounded-full bg-rose-500/80"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-amber-400/80"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-emerald-500/80"></span>
+              </div>
+              <div class="flex items-center gap-2 rounded-lg bg-slate-900 px-3 py-1 text-[11px] font-bold text-amber-300">
+                <span>ديناتي v1.2</span>
+                <span class="text-slate-600">•</span>
+                <span class="text-emerald-400">متجر مملكة الغذاء</span>
+              </div>
+              <span class="rounded-md border border-slate-700 bg-slate-900 px-2 py-0.5 text-[10px] font-bold text-amber-400">USD / SYP</span>
+            </div>
+
+            <!-- KPIs Grid -->
+            <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+              <div class="rounded-2xl border border-slate-800 bg-[#121826] p-3">
+                <p class="text-[10px] text-slate-400">إجمالي الديون</p>
+                <p class="mt-1 text-sm font-black text-rose-400 sm:text-base">4,850,000</p>
+                <span class="text-[9px] text-slate-500">SYP</span>
+              </div>
+              <div class="rounded-2xl border border-slate-800 bg-[#121826] p-3">
+                <p class="text-[10px] text-slate-400">إجمالي الدفعات</p>
+                <p class="mt-1 text-sm font-black text-emerald-400 sm:text-base">2,150,000</p>
+                <span class="text-[9px] text-slate-500">SYP</span>
+              </div>
+              <div class="rounded-2xl border border-amber-500/40 bg-[#121826] p-3">
+                <p class="text-[10px] text-amber-300">الصافي المتبقي</p>
+                <p class="mt-1 text-sm font-black text-amber-400 sm:text-base">2,700,000</p>
+                <span class="text-[9px] text-amber-500/70">SYP</span>
+              </div>
+              <div class="rounded-2xl border border-slate-800 bg-[#121826] p-3">
+                <p class="text-[10px] text-slate-400">عدد العملاء</p>
+                <p class="mt-1 text-sm font-black text-white sm:text-base">148</p>
+                <span class="text-[9px] text-emerald-400">نشطين</span>
+              </div>
+            </div>
+
+            <!-- Action Pills -->
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="rounded-lg bg-amber-500 px-3 py-1.5 text-[10px] font-black text-obsidian">+ إضافة عميل جديد</span>
+              <span class="rounded-lg bg-rose-600/90 px-3 py-1.5 text-[10px] font-bold text-white">+ تسجيل دين</span>
+              <span class="rounded-lg bg-emerald-600/90 px-3 py-1.5 text-[10px] font-bold text-white">+ تسجيل دفعة</span>
+            </div>
+
+            <!-- Recent Transactions -->
+            <div class="mt-4 rounded-2xl border border-slate-800 bg-[#0d121d] p-3.5">
+              <div class="mb-2.5 flex items-center justify-between">
+                <span class="text-xs font-extrabold text-white">أحدث الحركات</span>
+                <span class="text-[10px] text-slate-500">تحديث لحظي محلياً</span>
+              </div>
+              <div class="space-y-2 text-[11px]">
+                <div class="flex items-center justify-between rounded-xl border border-slate-800/80 bg-slate-950/70 px-3 py-2">
+                  <div>
+                    <span class="font-bold text-white">أبو محمد الحلبي</span>
+                    <span class="text-slate-400"> • زيت نباتي + سكر 10كغ</span>
+                  </div>
+                  <span class="font-extrabold text-rose-400">+320,000 SYP</span>
+                </div>
+                <div class="flex items-center justify-between rounded-xl border border-slate-800/80 bg-slate-950/70 px-3 py-2">
+                  <div>
+                    <span class="font-bold text-white">متجر النور</span>
+                    <span class="text-slate-400"> • دفعة نقدية</span>
+                  </div>
+                  <span class="font-extrabold text-emerald-400">-500,000 SYP</span>
+                </div>
+                <div class="flex items-center justify-between rounded-xl border border-slate-800/80 bg-slate-950/70 px-3 py-2">
+                  <div>
+                    <span class="font-bold text-white">سامر العبدالله</span>
+                    <span class="text-slate-400"> • مستلزمات غذائية</span>
+                  </div>
+                  <span class="font-extrabold text-rose-400">+145,000 SYP</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Floating Badge -->
+            <div class="animate-float-slow absolute -bottom-4 -left-4 hidden items-center gap-2 rounded-2xl border border-emerald-500/40 bg-slate-900/95 px-3.5 py-2 text-xs font-bold text-emerald-300 shadow-2xl backdrop-blur sm:flex">
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+              <span>يعمل بدون إنترنت 100%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3) Features Grid -->
+    <section id="features" class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+      <div class="reveal mx-auto max-w-2xl text-center">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-amber-400">قوة الأداء والفخامة</span>
+        <h2 class="mt-2 text-3xl font-black text-white sm:text-4xl">كل ما تحتاجه لإدارة ديونك <span class="text-gold-gradient">باحترافية مطلقة</span></h2>
+        <p class="mt-4 text-sm text-slate-400 sm:text-base">صُمّم «ديناتي» ليكون الأسرع والأكثر أماناً لأصحاب المتاجر والمستودعات والأعمال اليومية.</p>
+      </div>
+
+      <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <!-- Feature 1 -->
+        <div class="glass-card spotlight-card reveal rounded-3xl p-7">
+          <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl border border-amber-500/30 bg-amber-500/10 text-amber-400">
+            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-extrabold text-white">حفظ محلي آمن 100%</h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-400">جميع بيانات عملائك وديونك محفوظة على جهازك مباشرة بدون أي اعتماد على الإنترنت أو السحابة الخارجية.</p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="glass-card spotlight-card reveal reveal-delay-1 rounded-3xl p-7">
+          <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl border border-amber-500/30 bg-amber-500/10 text-amber-400">
+            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-extrabold text-white">دعم متعدد العملات</h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-400">ليرة سورية <span class="font-mono text-amber-300">SYP</span>، دولار أمريكي <span class="font-mono text-amber-300">USD</span>، ليرة تركية <span class="font-mono text-amber-300">TRY</span>، مع إمكانية إضافة عملات جديدة بأسعار صرف مخصصة.</p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="glass-card spotlight-card reveal reveal-delay-2 rounded-3xl p-7">
+          <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl border border-amber-500/30 bg-amber-500/10 text-amber-400">
+            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-extrabold text-white">كشوفات حساب احترافية</h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-400">استعرض كشف حساب مفصّل لكل عميل حسب الفترة: يومي، شهري، سنوي، أو كل الفترات مع حساب الصافي تلقائياً.</p>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="glass-card spotlight-card reveal rounded-3xl p-7">
+          <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-400">
+            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-extrabold text-white">مشاركة واتساب + PDF + Excel</h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-400">أرسل ملخص كشف الحساب لعميلك عبر واتساب فوراً، أو اطبعه كملف PDF أنيق، أو صدّره كـ Excel/CSV.</p>
+        </div>
+
+        <!-- Feature 5 -->
+        <div class="glass-card spotlight-card reveal reveal-delay-1 rounded-3xl p-7">
+          <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl border border-amber-500/30 bg-amber-500/10 text-amber-400">
+            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-extrabold text-white">نسخ احتياطي واستعادة</h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-400">احفظ نسخة كاملة من بياناتك بضغطة زر عبر ملفات <span class="font-mono text-amber-300">JSON</span> واستعدها في أي وقت على أي جهاز.</p>
+        </div>
+
+        <!-- Feature 6 -->
+        <div class="glass-card spotlight-card reveal reveal-delay-2 rounded-3xl p-7">
+          <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl border border-amber-500/30 bg-amber-500/10 text-amber-400">
+            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-extrabold text-white">حسابات متاجر ونظام تراخيص</h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-400">أنشئ حساباً خاصاً بمتجرك مع كلمة مرور ومفتاح ترخيص مخصص، ولوحة إدارة متكاملة للمشتركين.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4) Interactive App Showcase -->
+    <section id="showcase" class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+      <div class="reveal mx-auto max-w-2xl text-center">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-amber-400">معاينة حية للواجهة</span>
+        <h2 class="mt-2 text-3xl font-black text-white sm:text-4xl">استكشف شاشات تطبيق <span class="text-gold-gradient">ديناتي v1.2</span></h2>
+        <p class="mt-3 text-sm text-slate-400">بدّل بين الأقسام وشاهد التصميم الفعلي للتطبيق بوضعَي سطح المكتب والجوال.</p>
+      </div>
+
+      <!-- Controls Bar -->
+      <div class="reveal mt-10 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/10 bg-slate-900/70 p-2.5 backdrop-blur-xl">
+        <!-- Screen Tabs -->
+        <div class="flex flex-wrap gap-1.5" id="showcaseTabs">
+          <button onclick="setShowcaseTab('dashboard')" data-tab="dashboard" class="showcase-tab rounded-xl bg-amber-500 px-4 py-2 text-xs font-black text-obsidian transition">لوحة التحكم</button>
+          <button onclick="setShowcaseTab('customers')" data-tab="customers" class="showcase-tab rounded-xl px-4 py-2 text-xs font-bold text-slate-300 transition hover:bg-white/5">العملاء</button>
+          <button onclick="setShowcaseTab('transactions')" data-tab="transactions" class="showcase-tab rounded-xl px-4 py-2 text-xs font-bold text-slate-300 transition hover:bg-white/5">الديون والدفعات</button>
+          <button onclick="setShowcaseTab('statement')" data-tab="statement" class="showcase-tab rounded-xl px-4 py-2 text-xs font-bold text-slate-300 transition hover:bg-white/5">كشف الحساب</button>
+        </div>
+
+        <!-- Device Toggle + Lightbox -->
+        <div class="flex items-center gap-2">
+          <div class="flex rounded-xl border border-white/10 bg-obsidian p-1 text-xs">
+            <button onclick="setDeviceMode('desktop')" id="btnDesktop" class="rounded-lg bg-slate-800 px-3 py-1 font-bold text-amber-300">كمبيوتر</button>
+            <button onclick="setDeviceMode('mobile')" id="btnMobile" class="rounded-lg px-3 py-1 font-bold text-slate-400 hover:text-white">جوال</button>
+          </div>
+          <button onclick="openLightbox()" class="flex items-center gap-1.5 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-xs font-bold text-amber-300 transition hover:bg-amber-500/20">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+            </svg>
+            <span>تكبير</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Device Frame -->
+      <div class="reveal mt-8 flex justify-center">
+        <div id="deviceFrame" class="w-full max-w-5xl rounded-[28px] border border-amber-500/25 bg-[#0b0f17] p-4 shadow-[0_35px_90px_-20px_rgba(0,0,0,0.9)] transition-all duration-500 sm:p-6">
+          <!-- Frame Header -->
+          <div class="mb-5 flex items-center justify-between border-b border-slate-800 pb-3">
+            <div class="flex items-center gap-2.5">
+              <div class="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 text-obsidian">
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+              </div>
+              <div>
+                <div class="text-sm font-extrabold leading-none text-white">ديناتي</div>
+                <div class="text-[10px] text-amber-400">دفتر الديون الذكي v1.2</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 text-[11px]">
+              <span class="hidden rounded-lg border border-slate-800 bg-slate-900 px-2.5 py-1 text-slate-400 sm:inline">الحساب: <strong class="text-emerald-400">مملكة الغذاء</strong></span>
+              <span class="rounded-lg border border-slate-800 bg-slate-900 px-2.5 py-1 font-bold text-amber-400">SYP</span>
+            </div>
+          </div>
+
+          <!-- Dynamic Screen Content -->
+          <div id="showcaseContent" class="min-h-[300px]"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5) Download Center -->
+    <section id="download" class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+      <div class="reveal mx-auto max-w-2xl text-center">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-amber-400">مركز التحميل الرسمي</span>
+        <h2 class="mt-2 text-3xl font-black text-white sm:text-4xl">حمّل <span class="text-gold-gradient">ديناتي v1.2</span> على جهازك الآن</h2>
+        <p class="mt-3 text-sm text-slate-400">اختر النظام المناسب لعملك وابدأ بتنظيم ديونك خلال دقائق.</p>
+      </div>
+
+      <div class="mt-12 grid gap-6 lg:grid-cols-3">
+        <!-- Windows Card -->
+        <div class="glass-card spotlight-card reveal flex flex-col justify-between rounded-3xl p-8">
+          <div>
+            <div class="mb-6 flex items-center justify-between">
+              <div class="flex h-14 w-14 items-center justify-center rounded-2xl border border-amber-500/30 bg-amber-500/10 text-amber-400">
+                <svg class="h-7 w-7" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/>
+                </svg>
+              </div>
+              <span class="rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-xs font-bold text-amber-300">سطح المكتب</span>
+            </div>
+            <h3 class="text-2xl font-black text-white">Windows</h3>
+            <p class="mt-1 font-mono text-xs text-amber-400">Dinati-Setup-v1.2.exe</p>
+            <ul class="mt-5 space-y-2.5 text-sm text-slate-300">
+              <li class="flex items-center gap-2"><span class="text-amber-400">•</span> متوافق مع Windows 10 و Windows 11</li>
+              <li class="flex items-center gap-2"><span class="text-amber-400">•</span> الحجم التقديري: ~48 MB</li>
+              <li class="flex items-center gap-2"><span class="text-amber-400">•</span> دعم كامل للطباعة وملفات Excel/CSV</li>
+            </ul>
+          </div>
+          <button onclick="triggerDownload('windows')" class="btn-gold mt-8 w-full rounded-2xl py-3.5 text-sm font-black">تحميل نسخة الويندوز (.exe)</button>
+        </div>
+
+        <!-- Android Card -->
+        <div class="glass-card spotlight-card reveal reveal-delay-1 flex flex-col justify-between rounded-3xl p-8">
+          <div>
+            <div class="mb-6 flex items-center justify-between">
+              <div class="flex h-14 w-14 items-center justify-center rounded-2xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-400">
+                <svg class="h-7 w-7" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M17.523 15.341a.999.999 0 01-.999-.999.999.999 0 111.998 0 .999.999 0 01-.999.999m-11.046 0a.999.999 0 01-.999-.999.999.999 0 111.998 0 .999.999 0 01-.999.999m11.405-6.02l1.997-3.46a.416.416 0 00-.152-.567.416.416 0 00-.568.152L17.122 8.95a11.27 11.27 0 00-10.244 0L4.841 5.446a.416.416 0 00-.568-.152.416.416 0 00-.152.567l1.997 3.46C2.688 11.186.343 14.658 0 18.761h24c-.343-4.103-2.688-7.575-6.118-9.44"/>
+                </svg>
+              </div>
+              <span class="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-bold text-emerald-300">الهواتف الذكية</span>
+            </div>
+            <h3 class="text-2xl font-black text-white">Android</h3>
+            <p class="mt-1 font-mono text-xs text-emerald-400">Dinati-v1.2.apk</p>
+            <ul class="mt-5 space-y-2.5 text-sm text-slate-300">
+              <li class="flex items-center gap-2"><span class="text-emerald-400">•</span> Android 8.0 أو أحدث</li>
+              <li class="flex items-center gap-2"><span class="text-emerald-400">•</span> الحجم التقديري: ~18 MB</li>
+              <li class="flex items-center gap-2"><span class="text-emerald-400">•</span> مشاركة كشوفات الحساب عبر واتساب مباشرة</li>
+            </ul>
+          </div>
+          <button onclick="triggerDownload('android')" class="mt-8 w-full rounded-2xl border border-emerald-500/50 bg-emerald-600 py-3.5 text-sm font-black text-white shadow-[0_10px_28px_-8px_rgba(16,185,129,0.5)] transition hover:-translate-y-0.5 hover:bg-emerald-500">تحميل نسخة الأندرويد (.apk)</button>
+        </div>
+
+        <!-- iOS Card -->
+        <div class="glass-card spotlight-card reveal reveal-delay-2 flex flex-col justify-between rounded-3xl p-8">
+          <div>
+            <div class="mb-6 flex items-center justify-between">
+              <div class="flex h-14 w-14 items-center justify-center rounded-2xl border border-white/15 bg-white/5 text-white">
+                <svg class="h-7 w-7" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.68-.83 1.14-1.98 1.01-3.13-.98.04-2.17.65-2.87 1.48-.63.73-1.18 1.91-1.03 3.03 1.09.09 2.21-.55 2.89-1.38"/>
+                </svg>
+              </div>
+              <span class="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-bold text-slate-300">PWA</span>
+            </div>
+            <h3 class="text-2xl font-black text-white">iOS (آيفون)</h3>
+            <p class="mt-1 font-mono text-xs text-slate-400">Safari Web App</p>
+            <ul class="mt-5 space-y-2.5 text-sm text-slate-300">
+              <li class="flex items-center gap-2"><span class="text-slate-400">•</span> افتح عبر متصفح Safari</li>
+              <li class="flex items-center gap-2"><span class="text-slate-400">•</span> اضغط مشاركة ثم «إضافة إلى الشاشة الرئيسية»</li>
+              <li class="flex items-center gap-2"><span class="text-slate-400">•</span> يعمل كتطبيق محلي بدون متجر</li>
+            </ul>
+          </div>
+          <button onclick="triggerDownload('ios')" class="mt-8 w-full rounded-2xl border border-white/15 bg-white/10 py-3.5 text-sm font-black text-white transition hover:-translate-y-0.5 hover:border-amber-500/40 hover:bg-white/15">طريقة التثبيت على iOS</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6) Pricing Section -->
+    <section id="pricing" class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+      <div class="reveal mx-auto max-w-2xl text-center">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-amber-400">التراخيص والاشتراكات</span>
+        <h2 class="mt-2 text-3xl font-black text-white sm:text-4xl">باقات مرنة تناسب <span class="text-gold-gradient">حجم عملك</span></h2>
+        <p class="mt-3 text-sm text-slate-400">احصل على مفتاح الترخيص الخاص بمتجرك مباشرة عبر واتساب.</p>
+      </div>
+
+      <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <!-- Weekly -->
+        <div class="glass-card reveal flex flex-col justify-between rounded-3xl p-7">
+          <div>
+            <h3 class="text-lg font-extrabold text-white">أسبوعي</h3>
+            <p class="mt-1 text-xs text-slate-400">للتجربة السريعة والعمل القصير</p>
+            <div class="mt-6 flex items-baseline gap-1">
+              <span class="text-4xl font-black text-white">$13</span>
+              <span class="text-xs text-slate-400">/ أسبوع</span>
+            </div>
+          </div>
+          <button onclick="orderLicense('الباقة الأسبوعية ($13)')" class="mt-8 w-full rounded-xl border border-amber-500/35 bg-amber-500/10 py-3 text-xs font-extrabold text-amber-300 transition hover:bg-amber-500 hover:text-obsidian">اطلب مفتاح الترخيص عبر واتساب</button>
+        </div>
+
+        <!-- Monthly -->
+        <div class="glass-card reveal reveal-delay-1 flex flex-col justify-between rounded-3xl p-7">
+          <div>
+            <h3 class="text-lg font-extrabold text-white">شهري</h3>
+            <p class="mt-1 text-xs text-slate-400">مرونة كاملة لمتجرك شهرياً</p>
+            <div class="mt-6 flex items-baseline gap-1">
+              <span class="text-4xl font-black text-white">$25</span>
+              <span class="text-xs text-slate-400">/ شهر</span>
+            </div>
+          </div>
+          <button onclick="orderLicense('الباقة الشهرية ($25)')" class="mt-8 w-full rounded-xl border border-amber-500/35 bg-amber-500/10 py-3 text-xs font-extrabold text-amber-300 transition hover:bg-amber-500 hover:text-obsidian">اطلب مفتاح الترخيص عبر واتساب</button>
+        </div>
+
+        <!-- Yearly (Popular) -->
+        <div class="glass-card reveal reveal-delay-2 relative flex flex-col justify-between rounded-3xl border-amber-500/60 p-7 shadow-[0_0_45px_-12px_rgba(245,158,11,0.3)]">
+          <span class="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-gradient-to-l from-amber-400 to-amber-600 px-3.5 py-1 text-[11px] font-black text-obsidian shadow-lg">الأكثر طلباً • أفضل قيمة</span>
+          <div>
+            <h3 class="text-lg font-extrabold text-amber-300">سنوي</h3>
+            <p class="mt-1 text-xs text-slate-300">وفر أكثر مع سنة كاملة من الدعم</p>
+            <div class="mt-6 flex items-baseline gap-1">
+              <span class="text-4xl font-black text-gold-gradient">$120</span>
+              <span class="text-xs text-slate-400">/ سنة</span>
+            </div>
+          </div>
+          <button onclick="orderLicense('الباقة السنوية ($120)')" class="btn-gold mt-8 w-full rounded-xl py-3 text-xs font-black">اطلب مفتاح الترخيص عبر واتساب</button>
+        </div>
+
+        <!-- Lifetime -->
+        <div class="glass-card reveal reveal-delay-3 flex flex-col justify-between rounded-3xl p-7">
+          <div>
+            <h3 class="text-lg font-extrabold text-white">دائم (مدى الحياة)</h3>
+            <p class="mt-1 text-xs text-slate-400">دفعة واحدة بدون أي تجديد</p>
+            <div class="mt-6 flex items-baseline gap-1">
+              <span class="text-4xl font-black text-white">$400</span>
+              <span class="text-xs text-slate-400">/ للأبد</span>
+            </div>
+          </div>
+          <button onclick="orderLicense('الباقة الدائمة مدى الحياة ($400)')" class="mt-8 w-full rounded-xl border border-amber-500/35 bg-amber-500/10 py-3 text-xs font-extrabold text-amber-300 transition hover:bg-amber-500 hover:text-obsidian">اطلب مفتاح الترخيص عبر واتساب</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7) FAQ Accordion -->
+    <section id="faq" class="mx-auto max-w-4xl px-4 py-20 sm:px-6 lg:px-8">
+      <div class="reveal text-center">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-amber-400">الأسئلة الشائعة</span>
+        <h2 class="mt-2 text-3xl font-black text-white sm:text-4xl">إجابات سريعة على <span class="text-gold-gradient">أهم تساؤلاتك</span></h2>
+      </div>
+
+      <div class="reveal mt-10 space-y-3" id="faqList">
+        <div class="glass-card overflow-hidden rounded-2xl">
+          <button onclick="toggleFaq(this)" class="flex w-full items-center justify-between p-5 text-right text-sm font-extrabold text-white">
+            <span>هل يحتاج تطبيق «ديناتي» إلى اتصال بالإنترنت ليعمل؟</span>
+            <span class="faq-icon text-xl text-amber-400 transition-transform duration-300">+</span>
+          </button>
+          <div class="faq-body hidden border-t border-white/5 px-5 pb-5 pt-3 text-sm leading-relaxed text-slate-400">
+            لا، يعمل تطبيق ديناتي محلياً على جهازك بالكامل 100%. يمكنك تسجيل الديون والدفعات واستعراض كشوفات الحساب حتى عند انقطاع الإنترنت التام.
+          </div>
+        </div>
+
+        <div class="glass-card overflow-hidden rounded-2xl">
+          <button onclick="toggleFaq(this)" class="flex w-full items-center justify-between p-5 text-right text-sm font-extrabold text-white">
+            <span>كيف أحفظ بياناتي عند تغيير الهاتف أو الكمبيوتر؟</span>
+            <span class="faq-icon text-xl text-amber-400 transition-transform duration-300">+</span>
+          </button>
+          <div class="faq-body hidden border-t border-white/5 px-5 pb-5 pt-3 text-sm leading-relaxed text-slate-400">
+            من قسم «النسخ الاحتياطي» داخل التطبيق، اضغط «تصدير نسخة احتياطية (JSON)» لحفظ ملف بياناتك، ثم يمكنك استيراده على أي جهاز آخر بضغطة زر.
+          </div>
+        </div>
+
+        <div class="glass-card overflow-hidden rounded-2xl">
+          <button onclick="toggleFaq(this)" class="flex w-full items-center justify-between p-5 text-right text-sm font-extrabold text-white">
+            <span>هل يدعم التطبيق أكثر من عملة في نفس الوقت؟</span>
+            <span class="faq-icon text-xl text-amber-400 transition-transform duration-300">+</span>
+          </button>
+          <div class="faq-body hidden border-t border-white/5 px-5 pb-5 pt-3 text-sm leading-relaxed text-slate-400">
+            نعم، يأتي التطبيق جاهزاً بعملات SYP و USD و TRY، ويمكنك إضافة أي عملة أخرى وتحديد سعر الصرف الخاص بها بسهولة من نافذة إدارة العملات.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 border-t border-white/5 bg-obsidian/90 py-10">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 text-center sm:flex-row sm:px-6 lg:px-8">
+      <div class="flex items-center gap-3">
+        <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 text-obsidian">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+        </div>
+        <span class="text-sm font-black text-white">ديناتي (Dinati)</span>
+      </div>
+      <p class="text-xs text-slate-400">© 2026 ديناتي (Dinati) — جميع البيانات محفوظة محلياً على جهازك</p>
+      <div class="flex gap-4 text-xs font-semibold text-slate-400">
+        <a href="#features" class="hover:text-amber-300">المزايا</a>
+        <a href="#download" class="hover:text-amber-300">التحميل</a>
+        <a href="#pricing" class="hover:text-amber-300">الباقات</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 p-4 backdrop-blur-xl">
+    <div class="relative w-full max-w-5xl rounded-3xl border border-amber-500/40 bg-[#0b0f17] p-6 shadow-2xl">
+      <button onclick="closeLightbox()" class="absolute left-4 top-4 flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-slate-900 text-slate-300 hover:border-amber-500/50 hover:text-white">✕</button>
+      <h4 id="lightboxTitle" class="mb-4 text-lg font-black text-amber-300">معاينة التطبيق</h4>
+      <div id="lightboxBody"></div>
+    </div>
+  </div>
+
+  <!-- Secret Admin Panel Modal (Opened by 10 taps on Dinati logo) -->
+  <div id="secretAdminModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/90 p-4 backdrop-blur-xl">
+    <div class="relative max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-amber-500/40 bg-[#0b0f17] p-6 shadow-[0_0_60px_-15px_rgba(245,158,11,0.35)] sm:p-8">
+      <button onclick="closeSecretAdmin()" class="absolute left-5 top-5 flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-slate-900 text-slate-300 transition hover:border-amber-500/50 hover:text-white">✕</button>
+
+      <!-- Header -->
+      <div class="mb-6 flex items-center gap-3">
+        <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-400 to-amber-600 text-obsidian shadow-lg">
+          <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+        </div>
+        <div>
+          <h3 class="text-xl font-black text-amber-300">لوحة إدارة الموقع السرية</h3>
+          <p class="text-xs text-slate-400">تحكم في روابط التحميل ورقم الواتساب والإصدار والإعلان فوراً</p>
+        </div>
+      </div>
+
+      <!-- Step 1: Login Form -->
+      <form id="adminAuthForm" onsubmit="verifyAdminPassword(event)" class="space-y-4">
+        <div>
+          <label class="mb-1.5 block text-xs font-bold text-slate-300">كلمة سر الإدارة</label>
+          <input id="adminPasswordInput" type="password" required placeholder="أدخل كلمة السر..." class="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white focus:border-amber-500 focus:outline-none" />
+          <p id="adminAuthError" class="mt-2 hidden text-xs font-bold text-rose-400">كلمة السر غير صحيحة، يرجى المحاولة مرة أخرى.</p>
+        </div>
+        <button type="submit" class="btn-gold w-full rounded-xl py-3 text-sm font-black">دخول إلى لوحة التحكم</button>
+      </form>
+
+      <!-- Step 2: Dashboard Form (Hidden until authenticated) -->
+      <div id="adminDashboard" class="hidden space-y-5">
+        <form onsubmit="saveSiteConfig(event)" class="space-y-4">
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label class="mb-1.5 block text-xs font-bold text-slate-300">رقم الواتساب للدعم (بدون +)</label>
+              <input id="cfgSupportPhone" type="text" placeholder="963900000000" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 font-mono text-sm text-emerald-300 focus:border-amber-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="mb-1.5 block text-xs font-bold text-slate-300">رقم الإصدار</label>
+              <input id="cfgVersion" type="text" placeholder="v1.2" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 font-mono text-sm text-amber-300 focus:border-amber-500 focus:outline-none" />
+            </div>
+          </div>
+
+          <div>
+            <label class="mb-1.5 block text-xs font-bold text-slate-300">رابط تحميل Windows (.exe)</label>
+            <input id="cfgWindowsUrl" type="url" placeholder="https://example.com/Dinati-Setup-v1.2.exe" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 font-mono text-xs text-white focus:border-amber-500 focus:outline-none" />
+          </div>
+
+          <div>
+            <label class="mb-1.5 block text-xs font-bold text-slate-300">رابط تحميل Android (.apk)</label>
+            <input id="cfgAndroidUrl" type="url" placeholder="https://example.com/Dinati-v1.2.apk" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 font-mono text-xs text-white focus:border-amber-500 focus:outline-none" />
+          </div>
+
+          <div>
+            <label class="mb-1.5 block text-xs font-bold text-slate-300">رابط أو إرشادات iOS (Safari PWA)</label>
+            <input id="cfgIosInfo" type="text" placeholder="رابط التطبيق أو نص إرشادات التثبيت..." class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-xs text-white focus:border-amber-500 focus:outline-none" />
+          </div>
+
+          <div>
+            <label class="mb-1.5 block text-xs font-bold text-slate-300">رسالة / إعلان علوي اختياري (اتركه فارغاً لإخفائه)</label>
+            <input id="cfgAnnouncement" type="text" placeholder="مثال: تحديث جديد v1.2 متاح الآن مع خصم 20% على الباقة السنوية!" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-xs text-amber-200 focus:border-amber-500 focus:outline-none" />
+          </div>
+
+          <button type="submit" class="btn-gold w-full rounded-xl py-3 text-sm font-black">حفظ وتحديث الموقع فوراً</button>
+        </form>
+
+        <!-- Export / Import & Actions -->
+        <div class="border-t border-white/10 pt-4">
+          <p class="mb-3 text-xs font-bold text-slate-400">إدارة إعدادات الموقع (JSON)</p>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="exportSiteConfig()" class="rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-2 text-xs font-bold text-emerald-300 transition hover:bg-emerald-500/20">تصدير الإعدادات (JSON)</button>
+            <label class="cursor-pointer rounded-xl border border-sky-500/40 bg-sky-500/10 px-4 py-2 text-xs font-bold text-sky-300 transition hover:bg-sky-500/20">
+              استيراد الإعدادات (JSON)
+              <input type="file" accept="application/json" onchange="importSiteConfig(event)" class="hidden" />
+            </label>
+            <button type="button" onclick="resetSiteConfig()" class="rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-2 text-xs font-bold text-amber-300 transition hover:bg-amber-500/20">استعادة الافتراضي</button>
+            <button type="button" onclick="logoutAdmin()" class="mr-auto rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-2 text-xs font-bold text-rose-300 transition hover:bg-rose-500/20">تسجيل خروج</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 0. Site Configuration (Saved in localStorage)
+    const SITE_CONFIG_KEY = 'dinati_site_config_v1';
+    const ADMIN_PASSWORD = 'abood20042004';
+
+    const DEFAULT_SITE_CONFIG = {
+      windowsUrl: '',
+      androidUrl: '',
+      iosInfo: 'لتثبيت iOS: افتح رابط التطبيق عبر Safari واضغط مشاركة ثم «إضافة إلى الشاشة الرئيسية».',
+      supportPhone: '963900000000',
+      version: 'v1.2',
+      announcement: ''
+    };
+
+    function loadSiteConfig() {
+      try {
+        const raw = localStorage.getItem(SITE_CONFIG_KEY);
+        return raw ? { ...DEFAULT_SITE_CONFIG, ...JSON.parse(raw) } : { ...DEFAULT_SITE_CONFIG };
+      } catch {
+        return { ...DEFAULT_SITE_CONFIG };
+      }
+    }
+
+    let siteConfig = loadSiteConfig();
+
+    function applySiteConfig() {
+      // Update all version badges/texts
+      const ver = siteConfig.version || 'v1.2';
+      document.querySelectorAll('.dinati-version-badge, .dinati-version-text').forEach((el) => {
+        el.textContent = ver;
+      });
+
+      // Update optional top announcement banner
+      const banner = document.getElementById('announcementBanner');
+      const bannerText = document.getElementById('announcementText');
+      if (siteConfig.announcement && siteConfig.announcement.trim() !== '') {
+        bannerText.textContent = siteConfig.announcement.trim();
+        banner.classList.remove('hidden');
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    // Secret Logo 10-Tap Logic
+    let logoTapCount = 0;
+    let logoTapTimer = null;
+    function handleLogoSecretTap() {
+      logoTapCount++;
+      clearTimeout(logoTapTimer);
+      logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 3000);
+
+      if (logoTapCount >= 10) {
+        logoTapCount = 0;
+        clearTimeout(logoTapTimer);
+        openSecretAdmin();
+      }
+    }
+
+    function openSecretAdmin() {
+      document.getElementById('adminAuthError').classList.add('hidden');
+      document.getElementById('adminPasswordInput').value = '';
+      document.getElementById('adminAuthForm').classList.remove('hidden');
+      document.getElementById('adminDashboard').classList.add('hidden');
+      const m = document.getElementById('secretAdminModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeSecretAdmin() {
+      const m = document.getElementById('secretAdminModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function verifyAdminPassword(e) {
+      e.preventDefault();
+      const input = document.getElementById('adminPasswordInput').value;
+      if (input === ADMIN_PASSWORD) {
+        document.getElementById('adminAuthError').classList.add('hidden');
+        document.getElementById('adminAuthForm').classList.add('hidden');
+        document.getElementById('adminDashboard').classList.remove('hidden');
+        populateAdminForm();
+      } else {
+        document.getElementById('adminAuthError').classList.remove('hidden');
+      }
+    }
+
+    function populateAdminForm() {
+      document.getElementById('cfgSupportPhone').value = siteConfig.supportPhone || '';
+      document.getElementById('cfgVersion').value = siteConfig.version || 'v1.2';
+      document.getElementById('cfgWindowsUrl').value = siteConfig.windowsUrl || '';
+      document.getElementById('cfgAndroidUrl').value = siteConfig.androidUrl || '';
+      document.getElementById('cfgIosInfo').value = siteConfig.iosInfo || '';
+      document.getElementById('cfgAnnouncement').value = siteConfig.announcement || '';
+    }
+
+    function saveSiteConfig(e) {
+      e.preventDefault();
+      siteConfig = {
+        supportPhone: document.getElementById('cfgSupportPhone').value.replace(/\D/g, '') || DEFAULT_SITE_CONFIG.supportPhone,
+        version: document.getElementById('cfgVersion').value.trim() || 'v1.2',
+        windowsUrl: document.getElementById('cfgWindowsUrl').value.trim(),
+        androidUrl: document.getElementById('cfgAndroidUrl').value.trim(),
+        iosInfo: document.getElementById('cfgIosInfo').value.trim() || DEFAULT_SITE_CONFIG.iosInfo,
+        announcement: document.getElementById('cfgAnnouncement').value.trim()
+      };
+      localStorage.setItem(SITE_CONFIG_KEY, JSON.stringify(siteConfig));
+      applySiteConfig();
+      closeSecretAdmin();
+      showToast('تم حفظ الإعدادات وتحديث الموقع فوراً بنجاح!');
+    }
+
+    function resetSiteConfig() {
+      siteConfig = { ...DEFAULT_SITE_CONFIG };
+      localStorage.setItem(SITE_CONFIG_KEY, JSON.stringify(siteConfig));
+      populateAdminForm();
+      applySiteConfig();
+      showToast('تمت استعادة الإعدادات الافتراضية.');
+    }
+
+    function logoutAdmin() {
+      closeSecretAdmin();
+      showToast('تم تسجيل الخروج من لوحة الإدارة.');
+    }
+
+    function exportSiteConfig() {
+      const blob = new Blob([JSON.stringify(siteConfig, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'dinati-site-config.json';
+      a.click();
+      showToast('تم تصدير ملف إعدادات الموقع (JSON).');
+    }
+
+    function importSiteConfig(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          siteConfig = { ...DEFAULT_SITE_CONFIG, ...parsed };
+          localStorage.setItem(SITE_CONFIG_KEY, JSON.stringify(siteConfig));
+          populateAdminForm();
+          applySiteConfig();
+          showToast('تم استيراد الإعدادات وتحديث الموقع!');
+        } catch {
+          showToast('ملف الإعدادات غير صالح.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // 1. Reading Progress Bar
+    window.addEventListener('scroll', () => {
+      const winScroll = document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
+      document.getElementById('progressBar').style.width = scrolled + '%';
+    });
+
+    // 2. Scroll Reveal (IntersectionObserver)
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    // 3. Spotlight Hover Effect
+    document.querySelectorAll('.spotlight-card').forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+      });
+    });
+
+    // 4. Toast Notification
+    // 5. Download Action (Dynamic from siteConfig)
+    function triggerDownload(platform) {
+      if (platform === 'windows') {
+        if (siteConfig.windowsUrl) {
+          window.open(siteConfig.windowsUrl, '_blank');
+        } else {
+          showToast(`جارٍ تجهيز تحميل Dinati-Setup-${siteConfig.version}.exe لنظام Windows... (أضف الرابط من لوحة الإدارة)`);
+        }
+      } else if (platform === 'android') {
+        if (siteConfig.androidUrl) {
+          window.open(siteConfig.androidUrl, '_blank');
+        } else {
+          showToast(`جارٍ تجهيز تحميل Dinati-${siteConfig.version}.apk لنظام Android... (أضف الرابط من لوحة الإدارة)`);
+        }
+      } else {
+        if (siteConfig.iosInfo && siteConfig.iosInfo.startsWith('http')) {
+          window.open(siteConfig.iosInfo, '_blank');
+        } else {
+          showToast(siteConfig.iosInfo || DEFAULT_SITE_CONFIG.iosInfo);
+        }
+      }
+    }
+
+    // 6. WhatsApp License Order (Dynamic from siteConfig)
+    function orderLicense(planName) {
+      const phone = (siteConfig.supportPhone || DEFAULT_SITE_CONFIG.supportPhone).replace(/\D/g, '');
+      const text = `مرحباً، أرغب في طلب مفتاح ترخيص لتطبيق ديناتي (Dinati ${siteConfig.version}) — ${planName}`;
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(text)}`, '_blank');
+    }
+
+    // 7. Showcase Screens
+    let currentTab = 'dashboard';
+    const screens = {
+      dashboard: {
+        title: 'شاشة لوحة التحكم الرئيسية',
+        html: `
+          <div class="space-y-4">
+            <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+              <div class="rounded-2xl border border-slate-800 bg-[#121826] p-4"><p class="text-[11px] text-slate-400">إجمالي الديون</p><p class="mt-1.5 text-xl font-black text-rose-400">4,850,000</p></div>
+              <div class="rounded-2xl border border-slate-800 bg-[#121826] p-4"><p class="text-[11px] text-slate-400">إجمالي الدفعات</p><p class="mt-1.5 text-xl font-black text-emerald-400">2,150,000</p></div>
+              <div class="rounded-2xl border border-amber-500/40 bg-[#121826] p-4"><p class="text-[11px] text-amber-300">الصافي المتبقي</p><p class="mt-1.5 text-xl font-black text-amber-400">2,700,000</p></div>
+              <div class="rounded-2xl border border-slate-800 bg-[#121826] p-4"><p class="text-[11px] text-slate-400">عدد العملاء</p><p class="mt-1.5 text-xl font-black text-white">148</p></div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="rounded-xl bg-amber-500 px-4 py-2 text-xs font-extrabold text-obsidian">+ إضافة عميل جديد</span>
+              <span class="rounded-xl bg-rose-600 px-4 py-2 text-xs font-extrabold text-white">+ تسجيل دين</span>
+              <span class="rounded-xl bg-emerald-600 px-4 py-2 text-xs font-extrabold text-white">+ تسجيل دفعة</span>
+            </div>
+            <div class="rounded-2xl border border-slate-800 bg-[#121826] p-4 space-y-2 text-xs">
+              <p class="font-extrabold text-white mb-2">أحدث الحركات</p>
+              <div class="flex justify-between rounded-xl bg-slate-950 p-3"><span><strong class="text-white">أبو محمد الحلبي</strong> • زيت نباتي</span><span class="font-bold text-rose-400">+320,000 SYP</span></div>
+              <div class="flex justify-between rounded-xl bg-slate-950 p-3"><span><strong class="text-white">متجر النور</strong> • دفعة نقدية</span><span class="font-bold text-emerald-400">-500,000 SYP</span></div>
+            </div>
+          </div>`
+      },
+      customers: {
+        title: 'شاشة إدارة العملاء',
+        html: `
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="w-full max-w-xs rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-slate-500">ابحث عن عميل بالاسم أو الهاتف...</div>
+              <span class="rounded-xl bg-amber-500 px-4 py-2 text-xs font-extrabold text-obsidian">+ عميل جديد</span>
+            </div>
+            <div class="grid gap-3 sm:grid-cols-3">
+              <div class="rounded-2xl border border-slate-800 bg-[#121826] p-4 text-xs">
+                <h4 class="text-sm font-extrabold text-white">أبو محمد الحلبي</h4><p class="text-slate-400">963944123456</p>
+                <div class="mt-3 space-y-1 border-t border-slate-800 pt-2"><div class="flex justify-between"><span>الديون:</span><span class="text-rose-400">950,000</span></div><div class="flex justify-between font-bold"><span>المتبقي:</span><span class="text-amber-400">450,000 SYP</span></div></div>
+              </div>
+              <div class="rounded-2xl border border-slate-800 bg-[#121826] p-4 text-xs">
+                <h4 class="text-sm font-extrabold text-white">متجر النور</h4><p class="text-slate-400">963933987654</p>
+                <div class="mt-3 space-y-1 border-t border-slate-800 pt-2"><div class="flex justify-between"><span>الديون:</span><span class="text-rose-400">1,200,000</span></div><div class="flex justify-between font-bold"><span>المتبقي:</span><span class="text-amber-400">700,000 SYP</span></div></div>
+              </div>
+              <div class="rounded-2xl border border-slate-800 bg-[#121826] p-4 text-xs">
+                <h4 class="text-sm font-extrabold text-white">سامر العبدالله</h4><p class="text-slate-400">963955112233</p>
+                <div class="mt-3 space-y-1 border-t border-slate-800 pt-2"><div class="flex justify-between"><span>الديون:</span><span class="text-rose-400">345,000</span></div><div class="flex justify-between font-bold"><span>المتبقي:</span><span class="text-emerald-400">0 SYP</span></div></div>
+              </div>
+            </div>
+          </div>`
+      },
+      transactions: {
+        title: 'جدول الديون والدفعات الكامل',
+        html: `
+          <div class="overflow-x-auto rounded-2xl border border-slate-800 bg-[#121826]">
+            <table class="w-full text-right text-xs">
+              <thead class="border-b border-slate-800 bg-slate-900 text-slate-400">
+                <tr><th class="p-3">التاريخ</th><th class="p-3">العميل</th><th class="p-3">النوع</th><th class="p-3">البيان</th><th class="p-3">المبلغ</th></tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800">
+                <tr><td class="p-3 text-slate-400">2026/12/28</td><td class="p-3 font-bold text-white">أبو محمد الحلبي</td><td class="p-3 text-rose-400">دين</td><td class="p-3 text-slate-300">زيت + سكر 10كغ</td><td class="p-3 font-bold text-amber-300">320,000 SYP</td></tr>
+                <tr><td class="p-3 text-slate-400">2026/12/27</td><td class="p-3 font-bold text-white">متجر النور</td><td class="p-3 text-emerald-400">دفعة</td><td class="p-3 text-slate-300">دفعة نقدية</td><td class="p-3 font-bold text-emerald-400">500,000 SYP</td></tr>
+                <tr><td class="p-3 text-slate-400">2026/12/26</td><td class="p-3 font-bold text-white">سامر العبدالله</td><td class="p-3 text-rose-400">دين</td><td class="p-3 text-slate-300">مستلزمات غذائية</td><td class="p-3 font-bold text-amber-300">145,000 SYP</td></tr>
+              </tbody>
+            </table>
+          </div>`
+      },
+      statement: {
+        title: 'شاشة كشف الحساب والتصدير',
+        html: `
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-800 bg-[#121826] p-3">
+              <span class="text-xs font-bold text-white">كشف حساب العميل: أبو محمد الحلبي</span>
+              <div class="flex flex-wrap gap-2 text-[11px] font-bold">
+                <span class="rounded-lg bg-emerald-600 px-3 py-1.5 text-white">إرسال واتساب</span>
+                <span class="rounded-lg bg-sky-600 px-3 py-1.5 text-white">طباعة / PDF</span>
+                <span class="rounded-lg border border-slate-600 bg-slate-800 px-3 py-1.5 text-white">تصدير Excel/CSV</span>
+              </div>
+            </div>
+            <div class="rounded-2xl border border-slate-800 bg-[#121826] p-4 text-xs">
+              <div class="mb-3 flex justify-between border-b border-slate-800 pb-3">
+                <div><p class="font-extrabold text-amber-300">مملكة الغذاء</p><p class="text-slate-400">الفترة: هذا الشهر</p></div>
+                <div class="text-left"><p class="text-rose-400">الديون: 950,000 SYP</p><p class="text-emerald-400">الدفعات: 500,000 SYP</p><p class="font-bold text-amber-400">المتبقي: 450,000 SYP</p></div>
+              </div>
+              <div class="flex justify-between rounded-xl bg-slate-950 p-3"><span class="text-white">زيت نباتي + سكر 10كغ</span><span class="font-bold text-rose-400">دين +320,000 SYP</span></div>
+            </div>
+          </div>`
+      }
+    };
+
+    function setShowcaseTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.showcase-tab').forEach((btn) => {
+        const active = btn.dataset.tab === tab;
+        btn.className = active
+          ? 'showcase-tab rounded-xl bg-amber-500 px-4 py-2 text-xs font-black text-obsidian transition'
+          : 'showcase-tab rounded-xl px-4 py-2 text-xs font-bold text-slate-300 transition hover:bg-white/5';
+      });
+      document.getElementById('showcaseContent').innerHTML = screens[tab].html;
+    }
+
+    function setDeviceMode(mode) {
+      const frame = document.getElementById('deviceFrame');
+      const isMobile = mode === 'mobile';
+      frame.classList.toggle('max-w-sm', isMobile);
+      frame.classList.toggle('max-w-5xl', !isMobile);
+      document.getElementById('btnDesktop').className = !isMobile ? 'rounded-lg bg-slate-800 px-3 py-1 font-bold text-amber-300' : 'rounded-lg px-3 py-1 font-bold text-slate-400 hover:text-white';
+      document.getElementById('btnMobile').className = isMobile ? 'rounded-lg bg-slate-800 px-3 py-1 font-bold text-amber-300' : 'rounded-lg px-3 py-1 font-bold text-slate-400 hover:text-white';
+    }
+
+    function openLightbox() {
+      document.getElementById('lightboxTitle').textContent = screens[currentTab].title;
+      document.getElementById('lightboxBody').innerHTML = screens[currentTab].html;
+      const m = document.getElementById('lightboxModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      const m = document.getElementById('lightboxModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    // 8. FAQ Accordion
+    function toggleFaq(btn) {
+      const body = btn.nextElementSibling;
+      const icon = btn.querySelector('.faq-icon');
+      const isOpen = !body.classList.contains('hidden');
+      body.classList.toggle('hidden', isOpen);
+      icon.style.transform = isOpen ? 'rotate(0deg)' : 'rotate(45deg)';
+    }
+
+    // Init
+    applySiteConfig();
+    setShowcaseTab('dashboard');
+  </script>
+</body>
+</html>
